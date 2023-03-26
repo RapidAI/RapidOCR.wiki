@@ -23,3 +23,19 @@
       ```
    - 如下图所示：
     ![image](https://user-images.githubusercontent.com/28639377/227765149-4ba15340-6199-49df-be85-6ef3263f5d2c.png)
+4. 拷贝静态文件
+   - 打包后的文件位于当前位置的`out\ocrweb.dist`目录下，需要将`web`项目和`rapidocr-onnxruntime`相关文件拷贝到此目录。
+    ![image](https://user-images.githubusercontent.com/28639377/227765238-f7015ebc-5d71-45bc-9482-9b38c9cc8835.png)
+   - 拷贝`rapidocr_web`目录`static`和`templates`两个文件夹全部拷贝到`out\ocrweb.dist`下
+   - 在`out\ocrweb.dist`创建`rapidocr_onnxruntime`文件夹，将`Lib\site-packages\rapidocr_onnxruntime`目录下的`config.yaml`和`models`文件夹拷贝到`out\ocrweb.dist\rapidocr_onnxruntime`文件夹内
+5. 运行程序
+   - 进入`out\ocrweb.dist`，直接双击`ocrweb.exe`运行。
+    ![image](https://user-images.githubusercontent.com/28639377/227765308-c37eba5f-78e9-479e-a289-cbc3e3463618.png)
+
+#### 补充
+- 如果不想运行程序后有黑框，可以在打包命令中加入以下参数
+ `--windows-disable-console`
+- 完整命令为：
+    ```bash
+    nuitka --mingw64 --standalone --show-memory --show-progress --nofollow-import-to=tkinter --output-dir=out --windows-disable-console --output-dir=out ocrweb.py
+    ```
