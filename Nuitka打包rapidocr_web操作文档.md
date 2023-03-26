@@ -40,5 +40,5 @@
  `--windows-disable-console`
 - 完整命令为：
     ```bash
-    nuitka --mingw64 --standalone --show-memory --show-progress --nofollow-import-to=tkinter --output-dir=out --windows-disable-console --output-dir=out ocrweb.py
+    nuitka --mingw64 --standalone --show-memory --show-progress --nofollow-import-to=tkinter --windows-disable-console --output-dir=out ocrweb.py
     ```
