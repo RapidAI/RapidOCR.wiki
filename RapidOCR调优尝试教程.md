@@ -42,7 +42,7 @@
     ```
    - 将padding之后的图像再次送入RapidOCR中尝试，查看是否仍然出现上述问题。
 
-2. 将该图像上传到[**在线RapidOCR demo**](https://huggingface.co/spaces/SWHL/RapidOCRDemo)中，查看能否复现问题？
+2. 将该图像上传到[在线demo](https://huggingface.co/spaces/SWHL/RapidOCRDemo)中，查看能否复现问题？
    - 如不能复现，着重比对环境是否与在线demo中相关包使用版本不一致情况？
    - 在线demo所用的各个包版本情况：
      ```text
