@@ -1,1 +1,0 @@
-An open-source organization that bridges the gap of appying artificial intelligence models between academia and engineering. --RapidAI
