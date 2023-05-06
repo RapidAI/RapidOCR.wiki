@@ -17,7 +17,7 @@
     def onnx_prediction(model_path, input_data):
         ort_sess = ort.InferenceSession(model_path)
         preds = ort_sess.run(output_names=["predictions"],
-                            input_feed={"input_1": input_data})[0]
+                             input_feed={"input_1": input_data})[0]
         return preds
 
 
