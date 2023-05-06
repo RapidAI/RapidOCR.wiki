@@ -32,11 +32,41 @@
     onnx_prediction(model_path, input_data)
     ```
 - Windows端测试情况
-- Linux端测试情况
-- Mac端测试情况
     <details>
 
-    - 运行结果：
-        - `enable_cpu_mem_arena=False`
-        - `enable_cpu_mem_arena=True`
+    - `enable_cpu_mem_arena=True`
+        ```bash
+        (demo) PS G:> python .\test_enable_cpu_mem_arena.py
+        enable_cpu_mem_arena: True
+        input_data shape: (32, 200, 200, 1)
+        Filename: .\test_enable_cpu_mem_arena.py
+
+        Line #    Mem usage    Increment  Occurrences   Line Contents
+        =============================================================
+            7     69.1 MiB     69.1 MiB           1   @profile
+            8                                         def onnx_prediction(model_path, input_data):
+            9     77.2 MiB      8.1 MiB           1       ort_sess = ort.InferenceSession(model_path, sess_options=sess_options)
+            10     77.2 MiB      0.0 MiB           1       preds = ort_sess.run(output_names=["predictions"],
+            11   5695.5 MiB   5618.3 MiB           1                            input_feed={"input_1": input_data})[0]
+            12   5695.5 MiB      0.0 MiB           1       return preds
+        ```
+    - `enable_cpu_mem_arena=False`
+        ```bash
+        (demo) PS G:> python .\test_enable_cpu_mem_arena.py
+        enable_cpu_mem_arena: False
+        input_data shape: (32, 200, 200, 1)
+        Filename: .\test_enable_cpu_mem_arena.py
+
+        Line #    Mem usage    Increment  Occurrences   Line Contents
+        =============================================================
+            7     69.1 MiB     69.1 MiB           1   @profile
+            8                                         def onnx_prediction(model_path, input_data):
+            9     76.9 MiB      7.8 MiB           1       ort_sess = ort.InferenceSession(model_path, sess_options=sess_options)
+            10     76.9 MiB      0.0 MiB           1       preds = ort_sess.run(output_names=["predictions"],
+            11     82.1 MiB      5.3 MiB           1                            input_feed={"input_1": input_data})[0]
+            12     82.1 MiB      0.0 MiB           1       return preds
+        ```
+
     </details>
+- Linux端测试情况
+- Mac端测试情况
