@@ -1,6 +1,21 @@
+
+<details open>
+    <summary>目录</summary>
+
+- [引言](#引言)
+- [`enable_cpu_mem_arena`参数](#enable_cpu_mem_arena参数)
+- [`enable_profiling`](#enable_profiling)
+- [`execution_mode`](#execution_mode)
+- [`inter_op_num_threads`](#inter_op_num_threads)
+- [`intra_op_num_threads`](#intra_op_num_threads)
+- [`graph_optimization_level`](#graph_optimization_level)
+- [参考资料](#参考资料)
+</details>
+
 #### 引言
 - 平时推理用的最多是ONNXRuntime，推理引擎的合适调配对推理性能有着至关重要的影响。但是有关于ONNXRuntime参数设置的资料却散落在各个地方，不能形成有效的指导意见。
 - 因此，决定在这一篇文章中来梳理一下相关的设置。
+- 以下参数都是来自`SessionOptions`中
 
 #### [`enable_cpu_mem_arena`](https://onnxruntime.ai/docs/api/python/api_summary.html#onnxruntime.SessionOptions.enable_cpu_mem_arena)参数
 - 作用：启用CPU上的**memory arena**。Arena可能会为将来预先申请很多内存。如果不想使用它，可以设置为`enable_cpu_mem_area=False`，默认是`True`
@@ -29,7 +44,6 @@
 
 
     sess_options = ort.SessionOptions()
-    sess_options.enable_profiling = True
     sess_options.enable_cpu_mem_arena = False
 
     input_data = np.load('enable_cpu_memory_area_example/input.npy')
@@ -76,5 +90,39 @@
 
     </details>
 
-#### 相关资料
+#### `enable_profiling`
+- 开启这个参数，在推理时，会生成一个类似`onnxruntime_profile__2023-05-07_09-02-15.json`的日志文件，包含详细的性能数据（线程、每个运算符的延迟等）。
+- 建议开启
+- 示例代码：
+    ```python
+    import onnxruntime as rt
+
+    sess_options = rt.SessionOptions()
+    sess_options.enable_profiling = True
+    ```
+
+#### `execution_mode`
+- 设置运行模型的模式，包括`rt.ExecutionMode.ORT_SEQUENTIAL`和`rt.ExecutionMode.ORT_PARALLEL`。一个序列执行，一个并行。默认是序列执行
+- **通常来说，当一个模型中有许多分支时，可以设置该参数为`ORT_PARALLEL`来达到更好的表现**
+- 当设置`sess_options.execution_mode = rt.ExecutionMode.ORT_PARALLEL`时，可以设置`sess_options.inter_op_num_threads`来控制使用线程的数量，来并行化执行（模型中各个节点之间）
+
+#### `inter_op_num_threads`
+- 设置并行化执行图（跨节点）时，使用的线程数。默认是0，交由onnxruntime自行决定。
+
+#### `intra_op_num_threads`
+- 设置并行化执行图（内部节点）时，使用的线程数。默认是0，交由onnxruntime自行决定，一般会选择使用设备上所有的核。
+
+#### [`graph_optimization_level`](https://github.com/microsoft/onnxruntime-openenclave/blob/openenclave-public/docs/ONNX_Runtime_Graph_Optimizations.md)
+- 运行图时，对图中算子的优化水平。默认是开启全部算子的优化。建议采用默认值即可。
+- 可选的枚举值有：`ORT_DISABLE_ALL | ORT_ENABLE_BASIC | ORT_ENABLE_EXTENDED | ORT_ENABLE_ALL`
+- 示例代码：
+    ```python
+    import onnxruntime as rt
+
+    sess_options = rt.SessionOptions()
+    sess_options.graph_optimization_level = rt.GraphOptimizationLevel.ORT_ENABLE_ALL
+    ```
+
+#### 参考资料
 - [ONNX Runtime Performance Tuning](https://github.com/microsoft/onnxruntime-openenclave/blob/openenclave-public/docs/ONNX_Runtime_Perf_Tuning.md)
+- [Python API](https://onnxruntime.ai/docs/api/python/api_summary.html)
