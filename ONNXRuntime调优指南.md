@@ -20,6 +20,7 @@
 - 因此，决定在这一篇文章中来梳理一下相关的设置。
 - 以下参数都是来自`SessionOptions`中
 - 相关测试代码可以前往[AI Studio](https://aistudio.baidu.com/aistudio/projectdetail/6109918?sUid=57084&shared=1&ts=1683438418669)查看
+- 欢迎补充和指出不足之处。
 
 #### 推荐常用设置
 ```python
@@ -29,9 +30,6 @@ sess_options = rt.SessionOptions()
 sess_options.graph_optimization_level = rt.GraphOptimizationLevel.ORT_ENABLE_ALL
 sess_options.log_severity_level = 4
 sess_options.enable_cpu_mem_arena = False
-
-# 这个可自行决定，如不设置，一般会使用全部核，
-sess_options.intra_op_num_threads = 2
 
 # 其他参数，采用默认即可
 ```
