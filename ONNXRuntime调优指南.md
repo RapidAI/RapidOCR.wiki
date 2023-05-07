@@ -32,6 +32,8 @@ sess_options.enable_cpu_mem_arena = False
 
 # 这个可自行决定，如不设置，一般会使用全部核，
 sess_options.intra_op_num_threads = 2
+
+# 其他参数，采用默认即可
 ```
 
 #### [`enable_cpu_mem_arena`](https://onnxruntime.ai/docs/api/python/api_summary.html#onnxruntime.SessionOptions.enable_cpu_mem_arena)
