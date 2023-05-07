@@ -3,13 +3,15 @@
     <summary>目录</summary>
 
 - [引言](#引言)
-- [推荐通用设置](#推荐通用设置)
+- [推荐常用设置](#推荐常用设置)
 - [`enable_cpu_mem_arena`](#enable_cpu_mem_arena)
 - [`enable_profiling`](#enable_profiling)
 - [`execution_mode`](#execution_mode)
 - [`inter_op_num_threads`](#inter_op_num_threads)
 - [`intra_op_num_threads`](#intra_op_num_threads)
 - [`graph_optimization_level`](#graph_optimization_level)
+- [FAQ](#faq)
+  - [为什么我的模型在GPU上比在CPU上还要慢？](#为什么我的模型在gpu上比在cpu上还要慢)
 - [参考资料](#参考资料)
 </details>
 
@@ -17,8 +19,9 @@
 - 平时推理用的最多是ONNXRuntime，推理引擎的合适调配对推理性能有着至关重要的影响。但是有关于ONNXRuntime参数设置的资料却散落在各个地方，不能形成有效的指导意见。
 - 因此，决定在这一篇文章中来梳理一下相关的设置。
 - 以下参数都是来自`SessionOptions`中
+- 相关测试代码可以前往[AI Studio](https://aistudio.baidu.com/aistudio/projectdetail/6109918?sUid=57084&shared=1&ts=1683438418669)查看
 
-#### 推荐通用设置
+#### 推荐常用设置
 ```python
 import onnxruntime as rt
 
@@ -27,7 +30,7 @@ sess_options.graph_optimization_level = rt.GraphOptimizationLevel.ORT_ENABLE_ALL
 sess_options.log_severity_level = 4
 sess_options.enable_cpu_mem_arena = False
 
-# 这个自行决定，如不设置，一般会使用全部核
+# 这个可自行决定，如不设置，一般会使用全部核，
 sess_options.intra_op_num_threads = 2
 ```
 
@@ -132,6 +135,7 @@ sess_options.intra_op_num_threads = 2
 
 #### `intra_op_num_threads`
 - 设置并行化执行图（内部节点）时，使用的线程数。默认是0，交由onnxruntime自行决定，一般会选择使用设备上所有的核。
+- ⚠️ 这个值并不是越大越好，具体参考[AI Studio](https://aistudio.baidu.com/aistudio/projectdetail/6109918?sUid=57084&shared=1&ts=1683438418669)中的消融实验。
 - 示例代码：
     ```python
     import onnxruntime as rt
@@ -150,6 +154,11 @@ sess_options.intra_op_num_threads = 2
     sess_options = rt.SessionOptions()
     sess_options.graph_optimization_level = rt.GraphOptimizationLevel.ORT_ENABLE_ALL
     ```
+
+#### FAQ
+##### 为什么我的模型在GPU上比在CPU上还要慢？
+  - 取决于所使用的执行提供者，它可能没有完全支持模型中的所有操作。回落到CPU操作可能会导致性能速度的下降。此外，即使一个操作是由CUDA execution provider实现的，由于性能的原因，它也不一定会把操作分配/放置到CUDA EP上。要想看到ORT决定的位置，请打开verbose日志并查看控制台的输出。
+
 
 #### 参考资料
 - [ONNX Runtime Performance Tuning](https://github.com/microsoft/onnxruntime-openenclave/blob/openenclave-public/docs/ONNX_Runtime_Perf_Tuning.md)
