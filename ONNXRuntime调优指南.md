@@ -3,7 +3,8 @@
     <summary>目录</summary>
 
 - [引言](#引言)
-- [`enable_cpu_mem_arena`参数](#enable_cpu_mem_arena参数)
+- [推荐通用设置](#推荐通用设置)
+- [`enable_cpu_mem_arena`](#enable_cpu_mem_arena)
 - [`enable_profiling`](#enable_profiling)
 - [`execution_mode`](#execution_mode)
 - [`inter_op_num_threads`](#inter_op_num_threads)
@@ -17,7 +18,20 @@
 - 因此，决定在这一篇文章中来梳理一下相关的设置。
 - 以下参数都是来自`SessionOptions`中
 
-#### [`enable_cpu_mem_arena`](https://onnxruntime.ai/docs/api/python/api_summary.html#onnxruntime.SessionOptions.enable_cpu_mem_arena)参数
+#### 推荐通用设置
+```python
+import onnxruntime as rt
+
+sess_options = rt.SessionOptions()
+sess_options.graph_optimization_level = rt.GraphOptimizationLevel.ORT_ENABLE_ALL
+sess_options.log_severity_level = 4
+sess_options.enable_cpu_mem_arena = False
+
+# 这个自行决定，如不设置，一般会使用全部核
+sess_options.intra_op_num_threads = 2
+```
+
+#### [`enable_cpu_mem_arena`](https://onnxruntime.ai/docs/api/python/api_summary.html#onnxruntime.SessionOptions.enable_cpu_mem_arena)
 - 作用：启用CPU上的**memory arena**。Arena可能会为将来预先申请很多内存。如果不想使用它，可以设置为`enable_cpu_mem_area=False`，默认是`True`
 - 结论：建议关闭
   - 开启之后，占用内存会剧增（5618.3M >> 5.3M），且持续占用，不释放；推理时间只有大约13%提升
@@ -108,9 +122,23 @@
 
 #### `inter_op_num_threads`
 - 设置并行化执行图（跨节点）时，使用的线程数。默认是0，交由onnxruntime自行决定。
+- 示例代码：
+    ```python
+    import onnxruntime as rt
+
+    sess_options = rt.SessionOptions()
+    sess_options.inter_op_num_threads = 2
+    ```
 
 #### `intra_op_num_threads`
 - 设置并行化执行图（内部节点）时，使用的线程数。默认是0，交由onnxruntime自行决定，一般会选择使用设备上所有的核。
+- 示例代码：
+    ```python
+    import onnxruntime as rt
+
+    sess_options = rt.SessionOptions()
+    sess_options.intra_op_num_threads = 2
+    ```
 
 #### [`graph_optimization_level`](https://github.com/microsoft/onnxruntime-openenclave/blob/openenclave-public/docs/ONNX_Runtime_Graph_Optimizations.md)
 - 运行图时，对图中算子的优化水平。默认是开启全部算子的优化。建议采用默认值即可。
