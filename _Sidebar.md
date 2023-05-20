@@ -1,6 +1,6 @@
 ## RapidOCR
 - [RapidOCR调优尝试教程](https://github.com/RapidAI/RapidOCR/wiki/RapidOCR%E8%B0%83%E4%BC%98%E5%B0%9D%E8%AF%95%E6%95%99%E7%A8%8B)
-- [`config.yaml`](./config_parameter.md)
+- [`config.yaml`](https://github.com/RapidAI/RapidOCR/wiki/config_parameter)
 
 ## ONNXRuntime
 - [ONNXRuntime调优指南](https://github.com/RapidAI/RapidOCR/wiki/ONNXRuntime%E8%B0%83%E4%BC%98%E6%8C%87%E5%8D%97)
