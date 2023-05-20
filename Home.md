@@ -19,3 +19,7 @@
 - [Nuitka打包rapidocr_web操作文档](https://github.com/RapidAI/RapidOCR/wiki/Nuitka%E6%89%93%E5%8C%85rapidocr_web%E6%93%8D%E4%BD%9C%E6%96%87%E6%A1%A3)
 
 ### [FAQ](https://github.com/RapidAI/RapidOCR/wiki/FAQ)
+
+### 更新日志
+- [中文版](https://github.com/RapidAI/RapidOCR/wiki/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97)
+- [英文版](https://github.com/RapidAI/RapidOCR/wiki/Changelog)
