@@ -3,7 +3,7 @@
 * [RapidOCR调优尝试教程][RapidOCROptim]
 
 ## RapidOCRWeb
-* [RapidOCRWeb桌面版使用教程](RapidOCRWeb桌面版使用教程")
+* [RapidOCRWeb桌面版使用教程][RapidOCRWeb桌面版使用教程]
 * [Nuitka打包rapidocr_web操作文档][Nuitka打包rapidocr_web操作文档]
 
 [ONNXRuntimeOptim]: https://github.com/RapidAI/RapidOCR/wiki/ONNXRuntime%E8%B0%83%E4%BC%98%E6%8C%87%E5%8D%97
