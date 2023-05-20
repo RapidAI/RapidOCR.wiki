@@ -1,6 +1,11 @@
-# Content
-* [ONNXRuntime调优指南][ONNXRuntimeOptim]
+## RapidOCR
 * [RapidOCR调优尝试教程][RapidOCROptim]
+
+## ONNXRuntime
+* [ONNXRuntime调优指南][ONNXRuntimeOptim]
+
+## OpenVINO
+* [openvino_gpu推理][openvino_gpu推理]
 
 ## RapidOCRWeb
 * [RapidOCRWeb桌面版使用教程][RapidOCRWeb桌面版使用教程]
