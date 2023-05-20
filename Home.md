@@ -16,3 +16,5 @@
 ### RapidOCRWeb
 - [RapidOCRWeb桌面版使用教程](https://github.com/RapidAI/RapidOCR/wiki/%5BRapidOCRWeb%5D-%E6%A1%8C%E9%9D%A2%E7%89%88%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B)
 - [Nuitka打包rapidocr_web操作文档](https://github.com/RapidAI/RapidOCR/wiki/Nuitka%E6%89%93%E5%8C%85rapidocr_web%E6%93%8D%E4%BD%9C%E6%96%87%E6%A1%A3)
+
+### [FAQ](https://github.com/RapidAI/RapidOCR/wiki/FAQ)
