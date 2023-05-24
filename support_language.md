@@ -14,9 +14,13 @@
 
 #### [在线快速转换](https://huggingface.co/spaces/SWHL/PaddleOCRModelConverter)
 - 通过Hugging Face上的应用，快速转换模型。
-  <div align="center">
-      <img width="747" alt="image" src="https://github.com/RapidAI/RapidOCR/assets/28639377/79a87f28-f1d8-4bf0-9592-55c06d9ad89a">
-  </div>
+
+<iframe
+	src="https://swhl-paddleocrmodelconverter.hf.space"
+	frameborder="0"
+	width="850"
+	height="450"
+></iframe>
 
 #### 离线安装库使用
 1. 安装`paddleocr_convert`
