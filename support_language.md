@@ -18,7 +18,7 @@
     <img width="747" alt="image" src="https://github.com/RapidAI/RapidOCR/assets/28639377/fc9758e6-52c1-4f37-bf50-20c5384da2e1">
 </div>
 
-#### 离线安装库使用
+#### 离线安装库转换
 1. 安装`paddleocr_convert`
    ```bash
    pip install paddleocr_convert
