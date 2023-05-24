@@ -2,6 +2,7 @@
 - [RapidOCR调优尝试教程](https://github.com/RapidAI/RapidOCR/wiki/RapidOCR%E8%B0%83%E4%BC%98%E5%B0%9D%E8%AF%95%E6%95%99%E7%A8%8B)
 - [`config.yaml`](https://github.com/RapidAI/RapidOCR/wiki/config_parameter)
 - [垂直项目](https://github.com/RapidAI/RapidOCR/wiki/related_projects)
+- [支持识别语言](https://github.com/RapidAI/RapidOCR/wiki/support_language)
 
 ### 模型相关
 - [模型相关](https://github.com/RapidAI/RapidOCR/wiki/%E6%A8%A1%E5%9E%8B%E7%9B%B8%E5%85%B3)
