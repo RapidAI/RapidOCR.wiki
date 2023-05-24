@@ -12,15 +12,11 @@
 ### 自助转换使用教程
 - ⚠️ 主要借助[`paddleocr_convert`](https://github.com/RapidAI/PaddleOCRModelConverter)库来实现。
 
-#### [在线快速转换](https://huggingface.co/spaces/SWHL/PaddleOCRModelConverter)
-- 通过Hugging Face上的应用，快速转换模型。
-
-<iframe
-	src="https://swhl-paddleocrmodelconverter.hf.space"
-	frameborder="0"
-	width="850"
-	height="450"
-></iframe>
+#### [在线快速转换](https://swhl-paddleocrmodelconverter.hf.space/)
+- 通过Hugging Face上的应用，快速转换模型。整体界面是下面这个样子
+<div align="center">
+    <img width="747" alt="image" src="https://github.com/RapidAI/RapidOCR/assets/28639377/fc9758e6-52c1-4f37-bf50-20c5384da2e1">
+</div>
 
 #### 离线安装库使用
 1. 安装`paddleocr_convert`
