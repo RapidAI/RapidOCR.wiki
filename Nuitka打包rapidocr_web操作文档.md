@@ -1,3 +1,7 @@
+- [打包环境](#打包环境)
+- [打包步骤](#打包步骤)
+- [补充](#补充)
+
 --by [DeadWood8](https://github.com/DeadWood8)
 
 #### 打包环境
@@ -16,7 +20,7 @@
 2. 修改`rapidocr-onnxruntime`源码（修改后可以将所有依赖打包进文件）
    - ⚠️ `rapidocr_onnxruntime>=1.2.8`以后不用再手动修改下面代码，已经做了修改。可以跳过该步。
    - 进入`rapidocr-onnxruntime`安装位置，一般在`Lib\site-packages\rapidocr_onnxruntime`或者你设置的虚拟环境下。
-   - 用编辑器打开`rapid_ocr_api.py`，对**39-52行**进行修改，如下图： 
+   - 用编辑器打开`rapid_ocr_api.py`，对**39-52行**进行修改，如下图：
     ![image](https://user-images.githubusercontent.com/28639377/227765049-357c6670-56cb-44a4-a32c-f2dde479838e.png)
 3. `nuitka`打包
     ```bash

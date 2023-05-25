@@ -1,3 +1,10 @@
+- [`config.yaml`中常用参数介绍](#configyaml中常用参数介绍)
+    - [`Global`部分](#global部分)
+    - [`Det`部分](#det部分)
+    - [`Cls`部分](#cls部分)
+    - [`Rec`部分](#rec部分)
+
+
 ## [`config.yaml`](https://github.com/RapidAI/RapidOCR/blob/79eb2d37871998c06b9be1980173f4ea48a27abb/python/rapidocr_onnxruntime/config.yaml)中常用参数介绍
 
 #### `Global`部分
