@@ -8,7 +8,7 @@
 - [模型相关](https://github.com/RapidAI/RapidOCR/wiki/%E6%A8%A1%E5%9E%8B%E7%9B%B8%E5%85%B3)
 
 ### ONNXRuntime
-- [ONNXRuntime调优指南](https://github.com/RapidAI/RapidOCR/wiki/ONNXRuntime%E8%B0%83%E4%BC%98%E6%8C%87%E5%8D%97)
+- [ONNXRuntime推理调优指南](https://github.com/RapidAI/RapidOCR/wiki/ONNXRuntime%E6%8E%A8%E7%90%86%E8%B0%83%E4%BC%98%E6%8C%87%E5%8D%97)
 - [onnxruntime-gpu推理](https://github.com/RapidAI/RapidOCR/wiki/onnxruntime-gpu%E7%89%88%E6%8E%A8%E7%90%86)
 
 ### OpenVINO
