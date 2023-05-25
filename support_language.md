@@ -1,5 +1,7 @@
+
 ## 支持识别的语言
 - 因为本项目依托于PaddleOCR，所以理论上PaddleOCR支持识别的模型，RapidOCR都是支持的。
+
 
 ### 中英文检测和识别（可以直接使用）
 - 因为中英文是最为常用的模型，所以在打包时，就默认将中英文识别的模型放到了`rapidocr_onnxruntime`和`rapidocr_openvino`中，直接pip安装即可使用。
@@ -104,5 +106,15 @@
 3. 命令行使用
    ```bash
    $ rapidocr_onnxruntime -img 1.jpg --rec_model_path local/models/japan.onnx
+   ```
+4. 其他文本检测模型也可同理，通过参数给出。支持的参数列表参见[这里](https://github.com/RapidAI/RapidOCR/tree/main/python#%E6%8E%A8%E8%8D%90pip%E5%AE%89%E8%A3%85%E5%BF%AB%E9%80%9F%E4%BD%BF%E7%94%A8)
+   ```python
+   from rapidocr_onnxruntime import RapidOCR
+
+   model_path = 'local/models/japan.onnx'
+   engine = RapidOCR(rec_model_path=model_path, det_model_path='xxx.onnx')
+
+   img = '1.jpg'
+   result, elapse = engine(img)
    ```
 
