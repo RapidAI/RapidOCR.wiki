@@ -6,6 +6,7 @@
 
 ### 模型相关
 - [模型相关](https://github.com/RapidAI/RapidOCR/wiki/%E6%A8%A1%E5%9E%8B%E7%9B%B8%E5%85%B3)
+- [模型推理框架汇总](https://github.com/RapidAI/RapidOCR/wiki/%E6%A8%A1%E5%9E%8B%E6%8E%A8%E7%90%86%E6%A1%86%E6%9E%B6%E6%B1%87%E6%80%BB)
 
 ### ONNXRuntime
 - [ONNXRuntime推理调优指南](https://github.com/RapidAI/RapidOCR/wiki/ONNXRuntime%E6%8E%A8%E7%90%86%E8%B0%83%E4%BC%98%E6%8C%87%E5%8D%97)
