@@ -1,14 +1,14 @@
-- [onnxruntime-gpu版相关说明](#onnxruntime-gpu版相关说明)
-- [onnxruntime-gpu版推理配置](#onnxruntime-gpu版推理配置)
-
 ### onnxruntime-gpu版相关说明
 - 目前已知在onnxruntime-gpu上测试过的小伙伴，反映都是GPU推理速度比在CPU上慢很多。关于该问题，已经提了相关issue，具体可参见[onnxruntime issue#13198](https://github.com/microsoft/onnxruntime/issues/13198)
-- 为了便于比较onnxruntime上推理的基准比较，简单整理了一个[AI Studio: TestOrtInfer](https://aistudio.baidu.com/aistudio/projectdetail/4634684?contributionType=1&sUid=57084&shared=1&ts=1664700017761)项目，小伙伴想要测试的，可以直接Fork来运行查看。
 
 ### 有关`onnxruntime-gpu`推理慢的相关帖子
 - [Pre-allocating dynamic shaped tensor memory for ONNX runtime inference?](https://stackoverflow.com/questions/75553839/pre-allocating-dynamic-shaped-tensor-memory-for-onnx-runtime-inference)
 
-### onnxruntime-gpu版推理配置
+### 快速查看比较版本
+- 基于百度AI Studio可以跳过cuda和cudnn的版本安装问题，可快速比较查看效果
+- 可以直接Fork[AI Studio: TestOrtInfer](https://aistudio.baidu.com/aistudio/projectdetail/4634684?contributionType=1&sUid=57084&shared=1&ts=1664700017761)项目，按照里面说明快速查看效果。
+
+### 自己折腾版
 1. **onnxruntime-gpu**需要严格按照与CUDA、cuDNN版本对应来安装，具体参考[文档](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements)，**这一步关乎后面是否可以成功调用GPU**。
    - 以下是安装示例：
         - 所用机器环境情况：
