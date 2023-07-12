@@ -23,5 +23,9 @@
 ### [FAQ](https://github.com/RapidAI/RapidOCR/wiki/FAQ)
 
 ### 更新日志
-- [中文版](https://github.com/RapidAI/RapidOCR/wiki/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97)
-- [英文版](https://github.com/RapidAI/RapidOCR/wiki/Changelog)
+#### 中文版
+- [rapidocr](https://github.com/RapidAI/RapidOCR/wiki/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97_rapidocr)
+- [rapidocr_web](https://github.com/RapidAI/RapidOCR/wiki/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97_ocrweb)
+- [rapidocr_api](https://github.com/RapidAI/RapidOCR/wiki/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97_rapid_api)
+
+#### [英文版](https://github.com/RapidAI/RapidOCR/wiki/Changelog)
