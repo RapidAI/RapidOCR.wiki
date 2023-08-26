@@ -1,4 +1,6 @@
-
+#### 🎉2023-08-26 v1.3.0 update:
+- 
+---
 #### 😉2023-07-12 v1.2.12 update:
 - 在`rapidocr_onnxruntime`初始化时，添加`det_use_cuda`、`cls_use_cuda`、`rec_use_cuda`参数
 - 兼容配置文件方式传入`RapidOCR`类中
