@@ -5,7 +5,7 @@
 - [支持识别语言](https://github.com/RapidAI/RapidOCR/wiki/support_language)
 
 ### 模型相关
-- [模型相关](https://github.com/RapidAI/RapidOCR/wiki/%E6%A8%A1%E5%9E%8B%E7%9B%B8%E5%85%B3)
+- [模型转换以及各个版本之间比较](https://github.com/RapidAI/RapidOCR/wiki/%E6%A8%A1%E5%9E%8B%E8%BD%AC%E6%8D%A2%E4%BB%A5%E5%8F%8A%E5%90%84%E4%B8%AA%E7%89%88%E6%9C%AC%E4%B9%8B%E9%97%B4%E6%AF%94%E8%BE%83)
 - [模型推理引擎汇总及比较](https://github.com/RapidAI/RapidOCR/wiki/%E6%A8%A1%E5%9E%8B%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%E6%B1%87%E6%80%BB%E5%8F%8A%E6%AF%94%E8%BE%83)
 
 ### ONNXRuntime
