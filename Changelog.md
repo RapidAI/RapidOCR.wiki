@@ -1,3 +1,8 @@
+
+#### 🎉2023-08-26 v1.3.0 update.
+- Convert the corresponding text detection and text recognition lightweight model of **PaddleOCR v4** to onnx and package it into whl.
+- The interface is consistent with `v1.2.x` and can be used directly.
+
 #### 🍜2023-05-22 api update:
 - Decouple the API from ocrweb and maintain it as a separate module. For details, see [API](https://github.com/RapidAI/RapidOCR/tree/main/api)
 - After `rapidocr_web>0.1.6`, `pip install rapidocr_web[api]` will not be supported for installation, you can directly install and use `pip install rapidocr_api`.
