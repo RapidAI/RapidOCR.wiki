@@ -1,3 +1,5 @@
+#### ⭐2023-08-29 v1.3.1 update:
+- 修复issue [#115](https://github.com/RapidAI/RapidOCR/issues/115)
 #### 🎉2023-08-26 v1.3.0 update:
 - 将PaddleOCR v4版对应的文本检测和文本识别轻量模型转换为onnx，并打包到whl中。
 - 接口与`v1.2.x`一致，直接使用即可。
