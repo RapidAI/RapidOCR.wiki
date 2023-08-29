@@ -1,4 +1,5 @@
-
+#### ⭐2023-08-29 v1.3.1 update:
+- Fixed issue [#115](https://github.com/RapidAI/RapidOCR/issues/115)
 #### 🎉2023-08-26 v1.3.0 update.
 - Convert the corresponding text detection and text recognition lightweight model of **PaddleOCR v4** to onnx and package it into whl.
 - The interface is consistent with `v1.2.x` and can be used directly.
