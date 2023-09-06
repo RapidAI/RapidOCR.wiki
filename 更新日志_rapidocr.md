@@ -1,3 +1,5 @@
+#### 🧸2023-09-06 v1.3.2 update:
+- 修复issue [#116](https://github.com/RapidAI/RapidOCR/issues/116)
 #### ⭐2023-08-29 v1.3.1 update:
 - 修复issue [#115](https://github.com/RapidAI/RapidOCR/issues/115)
 #### 🎉2023-08-26 v1.3.0 update:
